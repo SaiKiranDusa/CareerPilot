@@ -1,0 +1,76 @@
+@startuml
+skinparam backgroundColor #FAFCFB
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontColor #14352F
+skinparam defaultFontSize 14
+skinparam titleFontSize 19
+skinparam titleFontColor #103D35
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam ArrowColor #37796B
+skinparam ArrowFontColor #215043
+skinparam ArrowFontSize 12
+skinparam componentStyle rectangle
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam Padding 7
+skinparam nodesep 34
+skinparam ranksep 40
+skinparam stereotypeFontColor #497767
+skinparam sequence {
+  ParticipantBackgroundColor #E0F2E9
+  ParticipantBorderColor #52947C
+  LifeLineBorderColor #9AB8AD
+  GroupBackgroundColor #F2F7F3
+}
+skinparam usecaseBackgroundColor #E5F5ED
+skinparam usecaseBorderColor #49917D
+skinparam rectangleBorderColor #87AEA2
+skinparam componentBackgroundColor #E4F3EF
+skinparam componentBorderColor #448D78
+skinparam databaseBackgroundColor #E7F0FA
+skinparam databaseBorderColor #688DAA
+skinparam classBackgroundColor #F4F9F7
+skinparam classHeaderBackgroundColor #DCF1E8
+skinparam classBorderColor #679688
+skinparam packageBorderColor #91B4A9
+skinparam noteBackgroundColor #FFF2D6
+skinparam noteBorderColor #CC984F
+title 01   /   Learning Tutor use cases
+
+left to right direction
+actor Learner as U
+actor "Content maintainer" as M
+actor "Generation service" as LLM
+actor "ChromaDB" as DB
+rectangle "CareerPoint" {
+  usecase "Ask a role question" as R
+  usecase "Attach documents" as D
+  usecase "Ask about a document" as Q
+  usecase "Summarize documents" as S
+  usecase "Inspect citations\nand chat history" as C
+  usecase "Maintain role Markdown" as K
+  usecase "Index content" as I
+  usecase "Retrieve relevant context" as F
+  usecase "Read every section" as A
+  usecase "Generate answer" as G
+}
+U -- R
+U -- D
+U -- Q
+U -- S
+U -- C
+M -- K
+K ..> I : next role query
+D ..> I : <<include>>
+Q ..> F : <<include>>
+R ..> F : <<include>>
+R ..> G : <<include>>
+Q ..> G : <<include>>
+S ..> A : <<include>>
+S ..> G : <<include>>
+I -- DB
+F -- DB
+A -- DB
+G -- LLM
+@enduml

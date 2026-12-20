@@ -1,0 +1,74 @@
+@startuml
+skinparam backgroundColor #FAFCFB
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontColor #14352F
+skinparam defaultFontSize 14
+skinparam titleFontSize 19
+skinparam titleFontColor #103D35
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam ArrowColor #37796B
+skinparam ArrowFontColor #215043
+skinparam ArrowFontSize 12
+skinparam componentStyle rectangle
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam Padding 2
+skinparam nodesep 34
+skinparam ranksep 40
+skinparam stereotypeFontColor #497767
+skinparam sequence {
+  ParticipantBackgroundColor #E0F2E9
+  ParticipantBorderColor #52947C
+  LifeLineBorderColor #9AB8AD
+  GroupBackgroundColor #F2F7F3
+}
+skinparam usecaseBackgroundColor #E5F5ED
+skinparam usecaseBorderColor #49917D
+skinparam rectangleBorderColor #87AEA2
+skinparam componentBackgroundColor #E4F3EF
+skinparam componentBorderColor #448D78
+skinparam databaseBackgroundColor #E7F0FA
+skinparam databaseBorderColor #688DAA
+skinparam classBackgroundColor #F4F9F7
+skinparam classHeaderBackgroundColor #DCF1E8
+skinparam classBorderColor #679688
+skinparam packageBorderColor #91B4A9
+skinparam noteBackgroundColor #FFF2D6
+skinparam noteBorderColor #CC984F
+title 05   /   Proposed tool loop   •   design only
+
+hide footbox
+actor Learner as U
+participant "Planner" as A
+participant "Retriever" as R
+participant "Relevance grader" as Grade
+participant "LLM" as L
+participant "Tool policy" as Gate
+participant "Approved tool" as T
+U -> A : Submit question
+A -> R : Retrieve in authorized scope
+R --> A : Ranked evidence
+A -> Grade : Check support
+Grade --> A : Coverage and gaps
+A -> L : Question, evidence, allowed capabilities
+L --> A : Structured action or answer
+opt Missing evidence and remaining budget
+  A -> Gate : Validate tool, arguments and scope
+  opt Action requires confirmation
+    Gate -> U : Show action and destination
+    U --> Gate : Approve or decline
+  end
+  alt Authorized
+    Gate -> T : Execute typed request
+    T --> Gate : Untrusted result and provenance
+    Gate --> A : Bounded result
+    A -> L : Integrate evidence and result
+    L --> A : Cited answer
+  else Denied or unavailable
+    Gate --> A : Stop or request clarification
+  end
+end
+A -> A : Validate references
+A --> U : Answer or explain evidence gap
+@enduml

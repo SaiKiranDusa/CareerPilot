@@ -1,0 +1,81 @@
+@startuml
+skinparam backgroundColor #FAFCFB
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontColor #14352F
+skinparam defaultFontSize 14
+skinparam titleFontSize 19
+skinparam titleFontColor #103D35
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam ArrowColor #37796B
+skinparam ArrowFontColor #215043
+skinparam ArrowFontSize 12
+skinparam componentStyle rectangle
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam Padding 2
+skinparam nodesep 34
+skinparam ranksep 40
+skinparam stereotypeFontColor #497767
+skinparam sequence {
+  ParticipantBackgroundColor #E0F2E9
+  ParticipantBorderColor #52947C
+  LifeLineBorderColor #9AB8AD
+  GroupBackgroundColor #F2F7F3
+}
+skinparam usecaseBackgroundColor #E5F5ED
+skinparam usecaseBorderColor #49917D
+skinparam rectangleBorderColor #87AEA2
+skinparam componentBackgroundColor #E4F3EF
+skinparam componentBorderColor #448D78
+skinparam databaseBackgroundColor #E7F0FA
+skinparam databaseBorderColor #688DAA
+skinparam classBackgroundColor #F4F9F7
+skinparam classHeaderBackgroundColor #DCF1E8
+skinparam classBorderColor #679688
+skinparam packageBorderColor #91B4A9
+skinparam noteBackgroundColor #FFF2D6
+skinparam noteBorderColor #CC984F
+title 03   /   Document question and summary
+
+hide footbox
+autonumber
+actor Learner as U
+participant "Next.js" as UI
+participant "FastAPI" as API
+participant "LangGraph" as LG
+participant "RAG" as R
+database "ChromaDB" as C
+participant "Qwen" as Q
+database "Postgres" as P
+U -> UI : Ask or summarize
+UI -> API : POST user-message
+API -> C : Lock current attachment set
+C --> API : File IDs and names
+API -> P : Load matching history
+API -> LG : Start turn with thread ID
+LG -> LG : Classify, skip role retrieval
+LG -> R : respond calls document_answer
+alt DOCUMENT_QA
+  R -> R : Resolve follow-up and filenames
+  R -> C : Filter thread and files, embed query
+  C --> R : Top four passages with coordinates
+else SUMMARY
+  R -> C : Fetch all selected chunks
+  C --> R : Text ordered by file and position
+  loop While more than four blocks remain
+    R -> Q : Summarize groups of up to four
+    Q --> R : Notes with original IDs
+  end
+end
+R -> Q : Numbered evidence and request
+Q --> R : Answer tokens
+R --> UI : Deltas via graph and API
+R -> R : Check IDs, resolve exact lines
+R --> LG : Final answer and references
+LG -> P : Save graph checkpoints
+LG --> API : Final state
+API -> P : Commit user snapshot and reply
+API --> UI : done with citations
+UI --> U : Chips, answer, source excerpts
+@enduml

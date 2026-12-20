@@ -1,0 +1,73 @@
+@startuml
+skinparam backgroundColor #FAFCFB
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontColor #14352F
+skinparam defaultFontSize 14
+skinparam titleFontSize 19
+skinparam titleFontColor #103D35
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam ArrowColor #37796B
+skinparam ArrowFontColor #215043
+skinparam ArrowFontSize 12
+skinparam componentStyle rectangle
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam Padding 7
+skinparam nodesep 34
+skinparam ranksep 40
+skinparam stereotypeFontColor #497767
+skinparam sequence {
+  ParticipantBackgroundColor #E0F2E9
+  ParticipantBorderColor #52947C
+  LifeLineBorderColor #9AB8AD
+  GroupBackgroundColor #F2F7F3
+}
+skinparam usecaseBackgroundColor #E5F5ED
+skinparam usecaseBorderColor #49917D
+skinparam rectangleBorderColor #87AEA2
+skinparam componentBackgroundColor #E4F3EF
+skinparam componentBorderColor #448D78
+skinparam databaseBackgroundColor #E7F0FA
+skinparam databaseBorderColor #688DAA
+skinparam classBackgroundColor #F4F9F7
+skinparam classHeaderBackgroundColor #DCF1E8
+skinparam classBorderColor #679688
+skinparam packageBorderColor #91B4A9
+skinparam noteBackgroundColor #FFF2D6
+skinparam noteBorderColor #CC984F
+title 02   /   Runtime components
+
+[Next.js chat\nComposer and history] as UI
+package "FastAPI process" {
+  [Chat routes\nTurn service] as API
+  [LangGraph\nclassify / retrieve / respond] as Agent
+  [ChatRepository\nAsyncPostgresSaver] as Memory
+  [Parser\nPyMuPDF and TXT] as Parser
+  [Role search\nDocument Q&A and summary] as Rag
+  [ModelGateway] as Gateway
+  [VectorStore] as VS
+  [ONNX MiniLM] as E
+  database "ChromaDB\nroles / uploads" as Chroma
+}
+database "PostgreSQL 17" as PG
+[LibreOffice Writer] as Word
+[Qwen3 1.7B\nTransformers CPU] as Q
+[Gemini\noptional / role only] as G #FFF2D6
+UI --> API : JSON / multipart / NDJSON
+API --> Agent : turn
+API --> Memory : messages
+Agent --> Memory : checkpoints
+Memory --> PG
+API --> VS : upload / lock
+VS --> Parser : chunks
+Parser --> Word : DOC / DOCX
+Agent --> Rag
+Rag --> VS : scoped query or read
+VS --> Chroma
+Chroma --> E : embed
+Agent --> Gateway : role
+Rag --> Gateway : documents
+Gateway --> Q : HTTP
+Gateway ..> G : HTTPS
+@enduml

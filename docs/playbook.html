@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CareerPoint · Engineering playbook</title>
+<style>
+:root{--paper:#f7f7f0;--green:#103c36;--ink:#122f2b;--accent:#b64f26;--light:#d4ecab;--line:#cdd8ce;--quiet:#4f6960;--white:#fff;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+a{color:inherit;text-underline-offset:4px}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #d57035;outline-offset:4px}
+button{background:none;border:none}
+.wrap{width:min(1130px,90%);margin:auto}
+header{background:var(--paper);position:sticky;top:0;z-index:3;border-bottom:1px solid var(--line)}
+header .wrap,nav,.brand,.row,.actions,.step,.tagline{display:flex;align-items:center;gap:20px}
+header .wrap,.row{justify-content:space-between}
+header .wrap{min-height:74px}
+.brand{font-size:21px;letter-spacing:-.9px;font-weight:760;text-decoration:none;gap:10px}
+.brand b{display:grid;place-items:center;color:var(--light);background:var(--green);height:35px;width:35px;border-radius:10px;font:italic bold 26px Georgia}
+nav{font-size:14px;font-weight:550;gap:26px}
+nav a{text-decoration:none}
+nav a:hover{color:var(--accent)}
+.outline,.tabs button,.copy,.print{font-size:14px;font-weight:625;border:1px solid var(--line);padding:9px 15px;border-radius:9px;display:inline-block;text-decoration:none}
+.outline:hover,.tabs button:hover,.print:hover{background:#e8ece3}
+.hero{background:var(--green);color:var(--paper);padding:clamp(48px,7vw,95px) 0}
+.split{display:grid;grid-template-columns:1.14fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.kicker,.num,.cap,.tagline{font:600 12px/1.45 var(--mono);letter-spacing:1.35px;text-transform:uppercase}
+.kicker,.num{color:var(--accent)}
+.tagline{color:var(--light);gap:12px}
+.tagline::before{content:"";display:block;width:25px;height:2px;background:currentColor}
+h1,h2{font:normal clamp(46px,5.8vw,79px)/1.03 Georgia,serif;letter-spacing:-.045em;margin:22px 0}
+h1 em{color:var(--light);font-weight:normal}
+h2{font-size:clamp(35px,4.4vw,54px);margin:10px 0 20px}
+h3{font-size:21px;line-height:1.3;margin:6px 0;letter-spacing:-.5px}
+p{margin:8px 0 20px;color:var(--quiet)}
+.hero p{font-size:18px;line-height:1.55;color:#d2e3da;max-width:530px}
+.actions{margin-top:30px;flex-wrap:wrap;font-size:15px;font-weight:600}
+.primary{color:var(--green);background:var(--light);padding:12px 20px;text-decoration:none;border-radius:9px}
+.primary:hover{background:white}
+.sheet{background:#fffefa;color:var(--ink);border:1px solid var(--line);border-radius:15px;padding:clamp(20px,3vw,33px);box-shadow:0 12px 0 -4px #b8d5b8,0 23px 0 -9px #719a83}
+.sheet .row{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:14px}
+.cap{font-size:11px;color:var(--quiet)}
+.lines{list-style:none;counter-reset:line;padding:0;margin:0;font:14px/1.7 var(--mono)}
+.lines li{padding:5px 7px;border-radius:4px;counter-increment:line;display:flex;gap:13px}
+.lines li::before{content:counter(line,decimal-leading-zero);color:#637a70}
+.lines .hit{background:#e5f2c9;color:var(--green);font-weight:bold}
+.answer{border-top:1px solid var(--line);margin-top:16px;padding-top:17px;font-size:17px}
+.answer small{font:12px var(--mono);color:var(--accent);display:block;margin-top:8px}
+section{padding:70px 0;scroll-margin-top:68px}
+section+section{border-top:1px solid var(--line)}
+.lede{max-width:720px;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.card,.viewer,.walk{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+.card p{font-size:15px;margin-bottom:0}
+.card .num{display:block;margin-bottom:22px}
+.terminal{background:#142e2b;color:#e6efea;border-radius:14px;padding:22px 25px;margin-top:24px}
+.terminal .cap{color:#a0bfb1}
+.copy{color:var(--light);border-color:#58766b}
+pre,code{font-family:var(--mono);font-size:.9em}
+pre{overflow-x:auto;margin:15px 0 0;line-height:1.85}
+code{background:#e4ede4;border-radius:4px;padding:2px 4px;overflow-wrap:anywhere}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:25px 0 14px}
+.tabs button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}
+.walk{display:grid;grid-template-columns:.87fr 1.5fr;padding:0;overflow:hidden}
+.panel{padding:30px;background:#e6eee4}
+.panel blockquote{margin:22px 0;font:normal 30px/1.2 Georgia;letter-spacing:-.5px}
+.panel .cap{display:block;margin-top:26px}
+.panel p{margin:8px 0 0;font-size:15px}
+.steps{padding:12px 28px}
+.step{gap:17px;padding:15px 0;align-items:flex-start}
+.step+.step{border-top:1px solid var(--line)}
+.step i{border-radius:50%;font:600 13px/29px var(--mono);flex:none;text-align:center;width:29px;background:#e6eee4;color:var(--green)}
+.step p{font-size:15px;margin:3px 0}
+.viewer{padding:18px}
+.viewer .row{padding:3px 6px 16px}
+.viewer img{display:block;width:100%;max-height:680px;object-fit:contain;background:#fafcfb}
+.viewer p{font-size:15px;margin:16px 6px 4px}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding:26px 0 0}
+.strip div{border-top:2px solid var(--green);padding-top:10px}
+.strip p{font-size:15px}
+.strip b{font:normal 36px Georgia;color:var(--green);display:block}
+details{border-top:1px solid var(--line);padding:17px 0}
+summary{font-weight:600;font-size:17px;cursor:pointer}
+details p{margin:12px 0 2px;max-width:840px}
+.checks{margin:22px 0}
+.checks label{display:block;margin-bottom:12px;cursor:pointer}
+input{width:17px;height:17px;accent-color:var(--green);vertical-align:middle;margin:0 8px 3px 0}
+progress{accent-color:var(--green);width:100%;height:10px}
+footer{background:var(--green);color:#eff7ee;padding:34px 0}
+footer .row{flex-wrap:wrap}
+footer a{font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:860px){
+ header{position:static}header .wrap{padding:16px 0;flex-wrap:wrap;gap:12px}nav{order:3;width:100%;gap:16px;flex-wrap:wrap}
+ section{padding:48px 0;scroll-margin-top:0}.split,.walk,.grid{grid-template-columns:1fr}.strip{grid-template-columns:1fr 1fr}
+ .hero{padding:53px 0 70px}.sheet{max-width:570px;width:100%;justify-self:center}.lines{font-size:13px}
+ .row{flex-wrap:wrap;gap:10px}.steps{padding:8px 18px}.panel,.card{padding:20px}.viewer{padding:10px}
+}
+@media print{
+ header,.actions,.copy,.tabs,.print,footer,.checks{display:none}body{background:white;font-size:11pt}
+ .hero,.terminal,.hero p,.terminal .cap,h1 em,.tagline{background:white;color:var(--ink)}
+ section,.hero{padding:18px 0}.sheet{box-shadow:none}.grid,.split,.walk{display:block}
+ .card,.viewer,.sheet,.step{break-inside:avoid}h1{font-size:38pt}h2{font-size:26pt}
+ .wrap{width:100%}.viewer img{max-height:65vh}pre{white-space:pre-wrap}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="#top"><b>C</b>CareerPoint</a>
+<nav aria-label="Chapters"><a href="#start">Setup</a><a href="#flow">Workflows</a><a href="#parser">Parsing</a><a href="#uml">UML</a><a href="#checks">Verification</a></nav>
+<button class="print" onclick="window.print()">Print guide</button></div></header>
+<main id="top">
+<div class="hero"><div class="split wrap">
+<div><div class="tagline">Learning Tutor / Engineering playbook</div>
+<h1>From a question<br>to a <em>cited answer.</em></h1>
+<p>Follow one workshop handout through CareerPoint. See how the tutor reads text, retrieves evidence and connects a reply to the original page.</p>
+<div class="actions"><a class="primary" href="#start">Run the project &nbsp; ↓</a><a href="#flow">Explore a request</a></div></div>
+<div class="sheet" aria-label="Example of a cited answer">
+<div class="row"><strong>workshop.txt</strong><span class="cap">Page 01 · excerpt</span></div>
+<ol class="lines"><li>CareerPoint study workshop</li><li>Date: 14 December</li><li class="hit">Room: Cedar 204</li><li>Start: 09:30</li><li>Bring a notebook and a pencil.</li></ol>
+<div class="answer"><div class="cap">Which room hosts the workshop?</div><strong>Room: Cedar 204</strong><small>[1] workshop.txt · Page 1, line 3</small></div>
+</div></div></div>
+<div class="wrap">
+<section id="start">
+<div class="kicker">01 &nbsp; / &nbsp; Setup</div><h2>Start a local classroom</h2>
+<p class="lede">Use a checkout of the repository, Docker with Compose v2 and a trusted machine. You’ll see the name CareerPilot in the chat interface.</p>
+<div class="grid">
+<article class="card"><span class="num">01 A</span><h3>Configure the stack</h3><p>Copy <code>.env.example</code> to <code>.env</code> if it doesn’t already exist. Set a private database password before first boot. Local Qwen needs no Gemini key.</p></article>
+<article class="card"><span class="num">01 B</span><h3>Wait for readiness</h3><p>Run the commands below from the project root. The first launch downloads weights. Check <a href="http://localhost:8000/health/ready">API readiness</a> and <a href="http://localhost:30000/health">model health</a> separately.</p></article>
+<article class="card"><span class="num">01 C</span><h3>Ask the first question</h3><p>Open <a href="http://localhost:3000">Learning Tutor</a>. Use the paperclip beside New chat in the composer to upload the <a href="examples/workshop.txt" download>sample file</a>. Ask which room hosts the workshop.</p></article>
+</div>
+<div class="terminal"><div class="row"><span class="cap">PowerShell &nbsp; / &nbsp; Project root</span><button class="copy" id="copy">Copy commands</button></div>
+<pre id="command">docker compose config --quiet
+docker compose up --build -d
+docker compose ps</pre></div>
+</section>
+<section id="flow"><div class="kicker">02 &nbsp; / &nbsp; Request explorer</div><h2>Three paths through the tutor</h2>
+<p class="lede">Switch between examples to see what the same LangGraph workflow does with different inputs. These walkthroughs use sample data and make no model requests.</p>
+<div class="tabs" id="modes" role="group" aria-label="Workflow">
+<button aria-pressed="true">Document Q&amp;A</button><button aria-pressed="false">Full summary</button><button aria-pressed="false">Role lesson</button></div>
+<div class="walk" aria-live="polite"><div class="panel">
+<span class="kicker" id="intent">DOCUMENT_QA</span><blockquote id="prompt">“Which room hosts the workshop?”</blockquote>
+<span class="cap">Evidence selection</span><p id="scope">Up to four matching chunks in this chat.</p>
+<span class="cap">What to check</span><p id="expected">Look for Cedar 204 in the answer and in Sources.</p></div>
+<div class="steps" id="steps"></div></div>
+<noscript><p>Enable JavaScript to switch walkthroughs. The full pipeline is also documented in the <a href="retrieval.md">retrieval guide</a>.</p></noscript>
+</section>
+<section id="parser"><div class="kicker">03 &nbsp; / &nbsp; Inside the index</div><h2>Keep the page with the passage</h2>
+<p class="lede">PyMuPDF reads sorted PDF text one page at a time. LibreOffice renders DOC and DOCX to a temporary PDF. TXT uses explicit form feeds as page breaks. The parser numbers lines before filtering blanks.</p>
+<div class="strip">
+<div><b>700</b><strong>Characters per piece</strong><p>A long line is split into pieces that keep their original line number.</p></div>
+<div><b>850</b><strong>Characters per chunk</strong><p>Pack whole pieces on the same page, including newline separators.</p></div>
+<div><b>≤ 130</b><strong>Characters of overlap</strong><p>Reuse a trailing group of short pieces when the next chunk can advance.</p></div>
+<div><b>384</b><strong>Vector dimensions</strong><p>MiniLM embeds the text. Chroma stores it alongside its filename, scope and coordinates.</p></div>
+</div>
+<details open><summary>How do the chips work?</summary><p>Upload up to five files per chat. Until you send, you can remove a draft with ×. Submission locks the active files and turns the composer chips gray. Each user question keeps a read-only snapshot. Add a new file later and it remains removable until the next submission.</p></details>
+<details><summary>Why might the source cover several lines?</summary><p>The model identifies a numbered passage. The API can narrow an exact, unambiguous text match to a line. A paraphrase may retain the full passage range. Expand Sources to compare the answer with the excerpt.</p></details>
+<details><summary>What happens to images and blank pages?</summary><p>The parser reads text. A scanned page needs OCR first. Blank pages retain their place in the page count. Word pagination follows the rendering on the API host.</p></details>
+</section>
+<section id="uml"><div class="kicker">04 &nbsp; / &nbsp; UML atlas</div><h2>See the system at five scales</h2>
+<div class="tabs" id="views" role="group" aria-label="UML view"><button aria-pressed="true">Components</button><button aria-pressed="false">Use cases</button><button aria-pressed="false">Sequence</button><button aria-pressed="false">Classes</button><button aria-pressed="false">Proposed tools</button></div>
+<div class="viewer"><div class="row"><span class="cap" id="viewTitle">Runtime components</span>
+<a class="outline" href="diagrams/components.svg" id="large" target="_blank" rel="noopener">Open full size ↗</a></div>
+<img id="diagram" src="diagrams/components.svg" alt="Components of the Learning Tutor">
+<p id="caption">The API owns the graph and Chroma client. PostgreSQL keeps history and checkpoints. Qwen runs in its own container.</p></div></section>
+<section id="checks"><div class="kicker">05 &nbsp; / &nbsp; Acceptance checks</div><h2>Test the whole conversation</h2>
+<div class="split"><div><p>Use a new chat with the sample file. The checklist is local to this page and resets when you reload.</p>
+<div class="checks">
+<label><input type="checkbox">Remove an uploaded draft before sending.</label>
+<label><input type="checkbox">Upload again and send the room question.</label>
+<label><input type="checkbox">Confirm that × is disabled after submission.</label>
+<label><input type="checkbox">Ask “When does it start?” and check 09:30.</label>
+<label><input type="checkbox">Reopen the chat and inspect file chips and sources.</label>
+<label><input type="checkbox">Summarize and check the registration deadline.</label>
+<div class="row"><output class="cap" id="count">0 of 6 complete</output><button id="clear" class="outline">Reset</button></div>
+<progress aria-label="Checklist completion" max="6" value="0"></progress></div></div>
+<div class="card"><span class="num">Troubleshooting</span>
+<details><summary>Chat opens, but Qwen is slow</summary><p>Check <code>docker compose logs --tail 40 qwen</code>. Model downloads and first prompts take time. A long summary needs multiple CPU generations.</p></details>
+<details><summary>The API rejects an upload</summary><p>Check for duplicate names, password protection, unsupported formats, more than 100 pages, over 250,000 characters or files larger than 10 MiB.</p></details>
+<details><summary>A file is locked</summary><p>Sending a message commits the file to its chat. To use different evidence, start a new conversation. Deleting a chat removes its stored history and scoped index entries.</p></details>
+<details><summary>A role lesson has no sources</summary><p>Select AI Engineer or UI Engineer and ask a focused question. For new Markdown, rebuild the API image and check the roles endpoint.</p></details></div></div>
+<p class="lede"><strong>Deployment boundary.</strong> The guest workspace shares chat history. Use a trusted local machine. Keep credentials and persistent volumes outside the repository.</p>
+</section>
+</div></main>
+<footer><div class="wrap row"><strong>CareerPoint &nbsp; / &nbsp; Learning Tutor</strong><a href="README.md">Handbook</a><a href="backend.md">API guide</a><a href="retrieval.md">RAG guide</a><a href="operations.md">Operations</a><a href="#top">Back to top ↑</a></div></footer>
+<script>
+const byId = id => document.getElementById(id);
+const flows = [
+  ["DOCUMENT_QA","Which room hosts the workshop?","Up to four matching chunks in this chat.","Look for Cedar 204 in the answer and in Sources.",[
+    ["Classify the request","Attachments route the question to local Qwen. Submission locks the current file list."],
+    ["Retrieve evidence","The document handler resolves follow-ups, embeds the question and searches Chroma by thread and file."],
+    ["Generate and check","Qwen answers from numbered evidence. The API checks IDs and attempts exact-line matching."],
+    ["Save both sides","PostgreSQL stores the file snapshot with the question and citations with the answer."]]],
+  ["SUMMARY","Summarize the attached documents.","Read every selected chunk in filename and position order.","Registration closes on 10 December. Confirm both the deadline and the workshop date.",[
+    ["Detect a summary","The Summarize button sends a preset request. The classifier also recognizes summary phrases."],
+    ["Read the complete text","Chroma returns all selected chunks without a similarity search. The workshop sample fits in a single block."],
+    ["Reduce long inputs","For more than four blocks, Qwen compresses each group into cited notes and carries singletons forward."],
+    ["Finish and cite","Qwen combines the remaining blocks. The final response replaces progress text and preserves original sources."]]],
+  ["LEARN","How do embeddings help semantic search?","Up to three Markdown sections from the selected role.","Select AI Engineer, choose Qwen and look for the Embeddings section.",[
+    ["Start without files","A new chat restores the role and model controls. The graph recognizes a learning question."],
+    ["Index the role","The API splits Markdown at headings and refreshes the role collection when needed."],
+    ["Rank within the role","MiniLM embeds the query. Chroma returns nearest sections with a role filter. A keyword fallback handles retrieval errors."],
+    ["Generate the lesson","The gateway uses the chosen provider and matching history. Expand Sources to compare the explanation with its passages."]]]
+];
+function showFlow(i){
+  const [intent,question,scope,expected,steps] = flows[i];
+  byId('intent').textContent=intent;
+  byId('prompt').textContent='“'+question+'”';
+  byId('scope').textContent=scope;
+  byId('expected').textContent=expected;
+  byId('steps').replaceChildren(...steps.map(([heading,copy],n)=>{
+    const el=document.createElement('div');
+    el.className='step';
+    const tag=document.createElement('i'), text=document.createElement('div');
+    tag.textContent=n+1;
+    const strong=document.createElement('strong'), p=document.createElement('p');
+    strong.textContent=heading;
+    p.textContent=copy;
+    text.append(strong,p);
+    el.append(tag,text);
+    return el;
+  }));
+}
+const diagrams=[
+  ['components','Runtime components','The API owns the graph and Chroma client. PostgreSQL keeps history and checkpoints. Qwen runs in its own container.'],
+  ['use-cases','Learner and maintainer use cases','Learners supply documents and ask questions. Maintainers update the role knowledge base.'],
+  ['query','Document question and summary sequence','The two evidence paths converge on answer generation, reference checking and persistence.'],
+  ['classes','Domain types and services','The graph updates CareerState. The repository stores turns, and VectorStore owns chunk indexing and attachment locks.'],
+  ['extensions','Proposed tool loop · design only','A future planner could ask a relevance grader about missing evidence before requesting an authorized tool. The deployed tutor does not execute this loop.']
+];
+function switcher(id,action){
+  const choices=Array.from(byId(id).children);
+  choices.forEach((button,i)=>button.addEventListener('click',()=>{
+    choices.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+    action(i);
+  }));
+}
+switcher('modes',showFlow);
+showFlow(0);
+switcher('views',i=>{
+  const [file,title,caption]=diagrams[i];
+  byId('diagram').src=byId('large').href='diagrams/'+file+'.svg';
+  byId('viewTitle').textContent=byId('diagram').alt=title;
+  byId('caption').textContent=caption;
+});
+const tasks=Array.from(document.querySelectorAll('.checks input'));
+function update(){
+  const n=tasks.filter(item=>item.checked).length;
+  byId('count').textContent=n+' of '+tasks.length+' complete';
+  document.querySelector('progress').value=n;
+}
+tasks.forEach(item=>item.addEventListener('change',update));
+byId('clear').onclick=()=>{tasks.forEach(item=>item.checked=false);update()};
+update();
+byId('copy').onclick=async()=>{
+  try {
+    await navigator.clipboard.writeText(byId('command').textContent);
+    byId('copy').textContent='Copied';
+  } catch {
+    const range=document.createRange();
+    range.selectNodeContents(byId('command'));
+    const selection=window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    byId('copy').textContent='Selected · copy manually';
+  }
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+For a fast capstone MVP, I would pair Qwen 3 1.7B with a lightweight local parser like PyMuPDF or Docling instead of LLM Sherpa. While both Qwen 3 1.7B and LLM Sherpa can technically work, LLM Sherpa adds unnecessary infrastructure overhead for a mini-project because its free public API server was scheduled for decommissioning, requiring you to self-host its Java-based Docker backend (nlm-ingestor).
+
+1. Model Selection: Does Qwen 3 1.7B work?
+
+Yes, Qwen 3 1.7B is a strong choice for a local MVP, provided you manage its context and prompting carefully:
+• Why it fits: It supports a 32,768-token context window, runs comfortably on a standard laptop CPU or entry-level GPU (requiring ~1.4 GB to 2.2 GB RAM/VRAM quantized via Ollama), and features dual-mode switching (/think vs. /no_think).
+• How to use it effectively: Keep /no_think active for fast, straightforward Q&A and summarization. Because 1.7B parameter models can struggle with strict instruction-following on complex multi-hop reasoning, keep your retrieved chunks small (3–5 chunks of ~400 tokens) and use an explicit prompt template for citations.
+• Upgrade path: If you notice citation hallucinations during testing, swap it out in Ollama for Qwen 3 4B or Qwen 3 8B—no code changes required.
+
+2. Document Parsing: PyMuPDF for Simpler Architecture
+
+Parser	Setup Effort	Citation Metadata	Best For
+PyMuPDF (pymupdf4llm)	pip install only	Page numbers, headers (Markdown)	Fastest MVP with clean text and basic tables
+
+Recommendation: Start with pymupdf4llm so your entire project runs in a single Python environment.
+
+3. Minimal MVP Architecture & Implementation
+
+You can build the entire pipeline locally using Ollama, ChromaDB, and existing next js front end.
+
+Step 1: Parse & Chunk with Metadata
+
+Attach the filename and page number to every chunk during ingestion so the LLM has exact sources to cite.
+python
+import pymupdf4llm
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+
+# 1. Convert PDF to Markdown while preserving page numbers
+md_pages = pymupdf4llm.to_markdown("sample.pdf", page_chunks=True)
+
+splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=150)
+chunks = []
+
+for page in md_pages:
+    page_num = page["metadata"]["page"] + 1
+    for text in splitter.split_text(page["text"]):
+        chunks.append({
+            "text": text,
+            "source": f"sample.pdf, Page {page_num}"
+        })
+
+Step 2: Summarization vs. Q&A Workflows
+
+Handle these as two distinct flows in your app:
+• Document Summarization (Map-Reduce): Do not use vector search for whole-document summaries. Instead, summarize each page/section individually with Qwen 3 1.7B ("Map"), then combine those mini-summaries into a final executive summary ("Reduce").
+• Cited Q&A (RAG): Embed your chunks (using BAAI/bge-small-en-v1.5 or nomic-embed-text via Ollama), store them in ChromaDB, retrieve the top 4 chunks for a user question, and pass them to Qwen 3 1.7B.
+
+Step 3: Enforce Inline Citations via Prompting
+
+Small models follow strict formatting best when given numbered context blocks and a clear example:
+python
+import ollama
+
+def generate_cited_answer(question, retrieved_chunks):
+    context_str = "\n\n".join(
+        [f"[{i+1}] ({c['source']}): {c['text']}" for i, c in enumerate(retrieved_chunks)]
+    )
+
+    prompt = f"""/no_think
+Answer the question using ONLY the provided sources.
+Cite your sources inline using [1], [2], etc. If the answer is not in the sources, say "I cannot find this in the document."
+
+Sources:
+{context_str}
+
+Question: {question}
+Answer:"""
+
+    response = ollama.chat(
+        model="qwen3:1.7b",
+        messages=[{"role": "user", "content": prompt}],
+        options={"temperature": 0.2}
+    )
+    return response["message"]["content"]
