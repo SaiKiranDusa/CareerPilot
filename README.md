@@ -2,6 +2,8 @@
 
 **A learning tutor that can show its work in the source material.** Ask about an engineering concept, bring your own reading, or turn several documents into a cited study guide.
 
+**[Watch the CareerPilot demo (1:51) ↗](https://saikirandusa.github.io/CareerPilot/demo.html)** · Watch Gemini explain a UI concept, then see how to check Qwen’s summary of a sample résumé against the cited pages and lines.
+
 **[Open the interactive playbook ↗](https://saikirandusa.github.io/CareerPilot/playbook.html)** · Explore the retrieval workflow, switch between five UML diagrams and try the verification checklist in your browser. No installation required.
 
 [Get started](docs/getting-started.md) · [Architecture](docs/architecture.md) · [UML atlas](docs/uml.md) · [Engineering handbook](docs/README.md)

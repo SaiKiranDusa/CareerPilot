@@ -5,7 +5,7 @@ Start with the outcome you want to reproduce. Each guide links to the implementa
 | If you are… | Start here | You should be able to… |
 | --- | --- | --- |
 | Running the app for the first time | [Onboarding](getting-started.md) | Start four services, select Qwen and verify a source |
-| Presenting the project | [Interactive playbook](https://saikirandusa.github.io/CareerPilot/playbook.html) and [UML atlas](uml.md) | Walk through a lesson, a document question and a whole-file summary |
+| Presenting the project | [Video demo (1:51)](https://saikirandusa.github.io/CareerPilot/demo.html), [interactive playbook](https://saikirandusa.github.io/CareerPilot/playbook.html) and [UML atlas](uml.md) | Walk through a lesson, a document question and a whole-file summary |
 | Reviewing the design | [Architecture](architecture.md) | Trace state, service boundaries, data ownership and trade-offs |
 | Changing chat behavior | [Frontend](frontend.md) | Follow the React lifecycle from draft through reload |
 | Adding an endpoint or graph node | [Backend](backend.md) | Inspect API shapes, graph branches and PostgreSQL transactions |

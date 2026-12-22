@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CareerPilot · Learning Tutor demo</title>
+  <meta name="description" content="Watch Gemini explain a UI concept, then see Qwen summarize a sample résumé and trace its claims back to specific pages and lines.">
+  <link rel="canonical" href="https://saikirandusa.github.io/CareerPilot/demo.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://saikirandusa.github.io/CareerPilot/demo.html">
+  <meta property="og:title" content="CareerPilot · Watch the Learning Tutor in action">
+  <meta property="og:description" content="From a Gemini lesson to a PDF summary with Qwen. See how to check an answer against the original text in 1 minute and 51 seconds.">
+  <meta property="og:image" content="https://saikirandusa.github.io/CareerPilot/media/demo-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CareerPilot Learning Tutor demo. From a lesson to a cited summary.">
+  <style>
+    :root { --green: #103c36; --light: #d4ecab; --line: #cdd8ce; --quiet: #4f6960; }
+    * { box-sizing: border-box }
+    body { margin: 0; background: #f7f7f0; color: var(--green); font: 16px/1.5 system-ui, sans-serif }
+    a { color: inherit; text-underline-offset: 4px }
+    :focus-visible { outline: 3px solid #d57035; outline-offset: 4px }
+    header { border-bottom: 1px solid var(--line) }
+    nav, main { width: min(1080px, 92%); margin: auto }
+    nav, .brand, footer { display: flex; align-items: center; gap: 1.4rem }
+    nav { min-height: 68px; font-size: 14px; font-weight: 600 }
+    nav a { text-decoration: none }
+    a:hover { color: #a04320 }
+    .brand { margin-right: auto; font-size: 21px; font-weight: 760; letter-spacing: -.9px; gap: 10px }
+    .brand b { display: grid; place-items: center; color: var(--light); background: var(--green);
+      height: 35px; width: 35px; border-radius: 10px; font: italic bold 26px Georgia, serif }
+    h1 { margin: 28px 0 8px; font: normal clamp(36px, 5vw, 54px)/1.08 Georgia, serif; letter-spacing: -.045em }
+    p, footer { color: var(--quiet) }
+    p { margin: 0 0 22px }
+    video { display: block; width: 100%; aspect-ratio: 16/9; height: auto; background: var(--green); border-radius: 14px }
+    .chapters { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 18px; gap: 8px }
+    .chapters a { border-top: 2px solid var(--line); padding: 13px 8px; text-decoration: none; font-size: 15px; font-weight: 600 }
+    .chapters a:hover, .chapters [aria-current] { border-color: var(--green); background: #e6edde }
+    time { display: block; font: 600 14px/1.8 ui-monospace, Consolas, monospace; color: #a04320 }
+    footer { justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 22px 0 36px; font-size: 14px }
+    @media (min-width: 900px) and (max-height: 840px) {
+      nav { min-height: 56px }
+      h1 { font-size: 38px; margin: 16px 0 6px }
+      p { margin-bottom: 14px }
+      main, nav { width: min(92%, clamp(800px, (100svh - 180px) * 16 / 9, 1080px)) }
+    }
+    @media (max-width: 700px) {
+      nav { gap: 14px; font-size: 13px }
+      .brand { font-size: 18px; gap: 6px }
+      .brand b { width: 29px; height: 29px; font-size: 22px }
+      .chapters { grid-template-columns: 1fr 1fr }
+      .chapters a { padding: 10px 4px; font-size: 14px }
+      video { border-radius: 8px }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav aria-label="Project">
+      <a class="brand" href="playbook.html"><b aria-hidden="true">C</b>CareerPilot</a>
+      <a href="playbook.html">Playbook</a>
+      <a href="https://github.com/SaiKiranDusa/CareerPilot">GitHub ↗</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Learning Tutor demo</h1>
+    <p>Watch Gemini explain a UI concept, then check Qwen’s résumé summary against the original PDF.</p>
+    <video controls playsinline preload="metadata" width="1920" height="1080"
+           aria-label="CareerPilot Learning Tutor walkthrough" poster="media/demo-poster.png">
+      <source src="media/CareerPilotProject1.mp4" type="video/mp4">
+      <track kind="captions" label="English" srclang="en" src="media/demo.en.vtt">
+      <a href="media/CareerPilotProject1.mp4">Open the MP4 recording</a>
+    </video>
+    <div class="chapters" role="group" aria-label="Jump to a chapter">
+      <a href="media/CareerPilotProject1.mp4#t=0"><time datetime="PT0S">00:00</time>Ask Gemini about UI</a>
+      <a href="media/CareerPilotProject1.mp4#t=46"><time datetime="PT46S">00:46</time>Upload a PDF</a>
+      <a href="media/CareerPilotProject1.mp4#t=54"><time datetime="PT54S">00:54</time>Qwen’s summary</a>
+      <a href="media/CareerPilotProject1.mp4#t=82"><time datetime="PT82S">01:22</time>Check the cited lines</a>
+    </div>
+    <footer>
+      <span>1 min 51 sec · Silent screen recording with English captions</span>
+      <a href="media/CareerPilotProject1.mp4">Open MP4 (19 MB)</a>
+    </footer>
+  </main>
+  <script>
+    const video = document.querySelector('video');
+    const chapters = [...document.querySelectorAll('.chapters a')];
+    const starts = chapters.map(link => Number(link.hash.slice(3)));
+    chapters.forEach((link, i) => {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || video.error) return;
+        event.preventDefault();
+        video.currentTime = starts[i];
+        video.play().catch(error => {
+          if (error.name !== 'AbortError') location.href = link.href;
+        });
+      });
+    });
+    video.addEventListener('timeupdate', () => {
+      const active = starts.findLastIndex(start => start <= video.currentTime);
+      chapters.forEach((link, i) => {
+        if (i === active) link.setAttribute('aria-current', 'step');
+        else link.removeAttribute('aria-current');
+      });
+    });
+  </script>
+</body>
+</html>

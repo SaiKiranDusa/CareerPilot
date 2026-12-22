@@ -9,6 +9,7 @@
 **/*.egg-info
 **/*.tsbuildinfo
 .uv-cache
+docs/media/
 .chroma
 .uv-python
 **/node_modules
