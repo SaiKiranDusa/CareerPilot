@@ -2,7 +2,9 @@
 
 **A learning tutor that can show its work in the source material.** Ask about an engineering concept, bring your own reading, or turn several documents into a cited study guide. The application is branded **CareerPilot** in the chat UI and retains that name in existing packages, records and volumes.
 
-[Get started](docs/getting-started.md) · [Architecture](docs/architecture.md) · [UML atlas](docs/uml.md) · [Engineering handbook](docs/README.md) · [HTML playbook](docs/playbook.html)
+**[Open the interactive playbook ↗](https://saikirandusa.github.io/CareerPoint/playbook.html)** · Explore the retrieval workflow, switch between five UML diagrams and try the verification checklist in your browser. No installation required.
+
+[Get started](docs/getting-started.md) · [Architecture](docs/architecture.md) · [UML atlas](docs/uml.md) · [Engineering handbook](docs/README.md)
 
 | Try this | What the tutor does | Where the evidence comes from |
 | --- | --- | --- |
@@ -87,7 +89,7 @@ npm --prefix apps/web ci
 npm --prefix apps/web run build
 ```
 
-For the live acceptance checklist, error handling, migrations and backups see [Operations](docs/operations.md). To read the [HTML playbook](docs/playbook.html), open `docs/playbook.html` in a browser from the checkout. Keep its neighboring `diagrams` folder in place. GitHub's file view shows HTML source.
+For the live acceptance checklist, error handling, migrations and backups see [Operations](docs/operations.md). GitHub Pages hosts the [playbook](https://saikirandusa.github.io/CareerPoint/playbook.html). The tutor itself runs locally. For offline reading, open `docs/playbook.html` from your checkout and keep the neighboring `diagrams` folder in place.
 
 ## Deployment boundary
 

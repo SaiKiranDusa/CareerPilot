@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CareerPoint · Engineering playbook</title>
+<meta name="description" content="Follow a sample question through CareerPoint’s document parser, ChromaDB retrieval and Qwen generation. Explore five UML diagrams and a hands-on checklist.">
+<link rel="canonical" href="https://saikirandusa.github.io/CareerPoint/playbook.html">
+<meta property="og:title" content="CareerPoint · Engineering playbook">
+<meta property="og:description" content="Explore how a learning tutor turns a document into cited answers, from text extraction to retrieval and generation.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://saikirandusa.github.io/CareerPoint/playbook.html">
 <style>
 :root{--paper:#f7f7f0;--green:#103c36;--ink:#122f2b;--accent:#b64f26;--light:#d4ecab;--line:#cdd8ce;--quiet:#4f6960;--white:#fff;--mono:ui-monospace,Consolas,monospace}
 *{box-sizing:border-box}
@@ -146,7 +152,7 @@ docker compose ps</pre></div>
 <span class="cap">Evidence selection</span><p id="scope">Up to four matching chunks in this chat.</p>
 <span class="cap">What to check</span><p id="expected">Look for Cedar 204 in the answer and in Sources.</p></div>
 <div class="steps" id="steps"></div></div>
-<noscript><p>Enable JavaScript to switch walkthroughs. The full pipeline is also documented in the <a href="retrieval.md">retrieval guide</a>.</p></noscript>
+<noscript><p>Enable JavaScript to switch walkthroughs. The full pipeline is also documented in the <a href="https://github.com/SaiKiranDusa/CareerPoint/blob/main/docs/retrieval.md">retrieval guide</a>.</p></noscript>
 </section>
 <section id="parser"><div class="kicker">03 &nbsp; / &nbsp; Inside the index</div><h2>Keep the page with the passage</h2>
 <p class="lede">PyMuPDF reads sorted PDF text one page at a time. LibreOffice renders DOC and DOCX to a temporary PDF. TXT uses explicit form feeds as page breaks. The parser numbers lines before filtering blanks.</p>
@@ -187,6 +193,12 @@ docker compose ps</pre></div>
 </div></main>
 <footer><div class="wrap row"><strong>CareerPoint &nbsp; / &nbsp; Learning Tutor</strong><a href="README.md">Handbook</a><a href="backend.md">API guide</a><a href="retrieval.md">RAG guide</a><a href="operations.md">Operations</a><a href="#top">Back to top ↑</a></div></footer>
 <script>
+// GitHub renders the handbook Markdown. Keep relative links for offline copies.
+if (location.hostname === 'saikirandusa.github.io') {
+  document.querySelectorAll('footer a[href$=".md"]').forEach(link => {
+    link.href = 'https://github.com/SaiKiranDusa/CareerPoint/blob/main/docs/' + link.getAttribute('href');
+  });
+}
 const byId = id => document.getElementById(id);
 const flows = [
   ["DOCUMENT_QA","Which room hosts the workshop?","Up to four matching chunks in this chat.","Look for Cedar 204 in the answer and in Sources.",[

@@ -1,6 +1,6 @@
 # UML atlas
 
-[Handbook](README.md) / 08     ·     [Open the interactive playbook](playbook.html)
+[Handbook](README.md) / 08     ·     [Open the interactive playbook](https://saikirandusa.github.io/CareerPoint/playbook.html)
 
 The first four views trace the deployed Learning Tutor. The fifth shows a proposed extension. Each SVG is rendered from an editable PlantUML source. Open an SVG in its own tab to zoom.
 
