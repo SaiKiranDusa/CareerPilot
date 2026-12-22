@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CareerPoint · Engineering playbook</title>
-<meta name="description" content="Follow a sample question through CareerPoint’s document parser, ChromaDB retrieval and Qwen generation. Explore five UML diagrams and a hands-on checklist.">
-<link rel="canonical" href="https://saikirandusa.github.io/CareerPoint/playbook.html">
-<meta property="og:title" content="CareerPoint · Engineering playbook">
+<title>CareerPilot · Engineering playbook</title>
+<meta name="description" content="Follow a sample question through CareerPilot’s document parser, ChromaDB retrieval and Qwen generation. Explore five UML diagrams and a hands-on checklist.">
+<link rel="canonical" href="https://saikirandusa.github.io/CareerPilot/playbook.html">
+<meta property="og:title" content="CareerPilot · Engineering playbook">
 <meta property="og:description" content="Explore how a learning tutor turns a document into cited answers, from text extraction to retrieval and generation.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://saikirandusa.github.io/CareerPoint/playbook.html">
+<meta property="og:url" content="https://saikirandusa.github.io/CareerPilot/playbook.html">
 <style>
 :root{--paper:#f7f7f0;--green:#103c36;--ink:#122f2b;--accent:#b64f26;--light:#d4ecab;--line:#cdd8ce;--quiet:#4f6960;--white:#fff;--mono:ui-monospace,Consolas,monospace}
 *{box-sizing:border-box}
@@ -115,24 +115,24 @@ footer a{font-size:14px}
 </head>
 <body>
 <header><div class="wrap">
-<a class="brand" href="#top"><b>C</b>CareerPoint</a>
+<a class="brand" href="#top"><b>C</b>CareerPilot</a>
 <nav aria-label="Chapters"><a href="#start">Setup</a><a href="#flow">Workflows</a><a href="#parser">Parsing</a><a href="#uml">UML</a><a href="#checks">Verification</a></nav>
 <button class="print" onclick="window.print()">Print guide</button></div></header>
 <main id="top">
 <div class="hero"><div class="split wrap">
 <div><div class="tagline">Learning Tutor / Engineering playbook</div>
 <h1>From a question<br>to a <em>cited answer.</em></h1>
-<p>Follow one workshop handout through CareerPoint. See how the tutor reads text, retrieves evidence and connects a reply to the original page.</p>
+<p>Follow one workshop handout through CareerPilot. See how the tutor reads text, retrieves evidence and connects a reply to the original page.</p>
 <div class="actions"><a class="primary" href="#start">Run the project &nbsp; ↓</a><a href="#flow">Explore a request</a></div></div>
 <div class="sheet" aria-label="Example of a cited answer">
 <div class="row"><strong>workshop.txt</strong><span class="cap">Page 01 · excerpt</span></div>
-<ol class="lines"><li>CareerPoint study workshop</li><li>Date: 14 December</li><li class="hit">Room: Cedar 204</li><li>Start: 09:30</li><li>Bring a notebook and a pencil.</li></ol>
+<ol class="lines"><li>CareerPilot study workshop</li><li>Date: 14 December</li><li class="hit">Room: Cedar 204</li><li>Start: 09:30</li><li>Bring a notebook and a pencil.</li></ol>
 <div class="answer"><div class="cap">Which room hosts the workshop?</div><strong>Room: Cedar 204</strong><small>[1] workshop.txt · Page 1, line 3</small></div>
 </div></div></div>
 <div class="wrap">
 <section id="start">
 <div class="kicker">01 &nbsp; / &nbsp; Setup</div><h2>Start a local classroom</h2>
-<p class="lede">Use a checkout of the repository, Docker with Compose v2 and a trusted machine. You’ll see the name CareerPilot in the chat interface.</p>
+<p class="lede">Use a checkout of the repository, Docker with Compose v2 and a trusted machine. Open Learning Tutor after the services are ready.</p>
 <div class="grid">
 <article class="card"><span class="num">01 A</span><h3>Configure the stack</h3><p>Copy <code>.env.example</code> to <code>.env</code> if it doesn’t already exist. Set a private database password before first boot. Local Qwen needs no Gemini key.</p></article>
 <article class="card"><span class="num">01 B</span><h3>Wait for readiness</h3><p>Run the commands below from the project root. The first launch downloads weights. Check <a href="http://localhost:8000/health/ready">API readiness</a> and <a href="http://localhost:30000/health">model health</a> separately.</p></article>
@@ -152,7 +152,7 @@ docker compose ps</pre></div>
 <span class="cap">Evidence selection</span><p id="scope">Up to four matching chunks in this chat.</p>
 <span class="cap">What to check</span><p id="expected">Look for Cedar 204 in the answer and in Sources.</p></div>
 <div class="steps" id="steps"></div></div>
-<noscript><p>Enable JavaScript to switch walkthroughs. The full pipeline is also documented in the <a href="https://github.com/SaiKiranDusa/CareerPoint/blob/main/docs/retrieval.md">retrieval guide</a>.</p></noscript>
+<noscript><p>Enable JavaScript to switch walkthroughs. The full pipeline is also documented in the <a href="https://github.com/SaiKiranDusa/CareerPilot/blob/main/docs/retrieval.md">retrieval guide</a>.</p></noscript>
 </section>
 <section id="parser"><div class="kicker">03 &nbsp; / &nbsp; Inside the index</div><h2>Keep the page with the passage</h2>
 <p class="lede">PyMuPDF reads sorted PDF text one page at a time. LibreOffice renders DOC and DOCX to a temporary PDF. TXT uses explicit form feeds as page breaks. The parser numbers lines before filtering blanks.</p>
@@ -191,12 +191,12 @@ docker compose ps</pre></div>
 <p class="lede"><strong>Deployment boundary.</strong> The guest workspace shares chat history. Use a trusted local machine. Keep credentials and persistent volumes outside the repository.</p>
 </section>
 </div></main>
-<footer><div class="wrap row"><strong>CareerPoint &nbsp; / &nbsp; Learning Tutor</strong><a href="README.md">Handbook</a><a href="backend.md">API guide</a><a href="retrieval.md">RAG guide</a><a href="operations.md">Operations</a><a href="#top">Back to top ↑</a></div></footer>
+<footer><div class="wrap row"><strong>CareerPilot &nbsp; / &nbsp; Learning Tutor</strong><a href="README.md">Handbook</a><a href="backend.md">API guide</a><a href="retrieval.md">RAG guide</a><a href="operations.md">Operations</a><a href="#top">Back to top ↑</a></div></footer>
 <script>
 // GitHub renders the handbook Markdown. Keep relative links for offline copies.
 if (location.hostname === 'saikirandusa.github.io') {
   document.querySelectorAll('footer a[href$=".md"]').forEach(link => {
-    link.href = 'https://github.com/SaiKiranDusa/CareerPoint/blob/main/docs/' + link.getAttribute('href');
+    link.href = 'https://github.com/SaiKiranDusa/CareerPilot/blob/main/docs/' + link.getAttribute('href');
   });
 }
 const byId = id => document.getElementById(id);

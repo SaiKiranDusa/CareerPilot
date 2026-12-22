@@ -43,7 +43,7 @@ actor Learner as U
 actor "Content maintainer" as M
 actor "Generation service" as LLM
 actor "ChromaDB" as DB
-rectangle "CareerPoint" {
+rectangle "CareerPilot" {
   usecase "Ask a role question" as R
   usecase "Attach documents" as D
   usecase "Ask about a document" as Q

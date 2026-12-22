@@ -95,7 +95,7 @@ export function ChatWorkspace({ threadId }: { threadId?: string }) {
         />
         <div className="brand">
           <span className="brand-mark">C</span>
-          <span>careerpilot</span>
+          <span>CareerPilot</span>
           <button className="history-toggle" onClick={() => setHistoryOpen(false)}>Close</button>
         </div>
         <div className="sidebar-label">YOUR WORKSPACE</div>

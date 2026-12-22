@@ -1,6 +1,6 @@
 # CareerPilot API
 
-See the CareerPoint [backend contracts](../../docs/backend.md), [RAG implementation](../../docs/retrieval.md) and [operations guide](../../docs/operations.md).
+See the CareerPilot [backend contracts](../../docs/backend.md), [RAG implementation](../../docs/retrieval.md) and [operations guide](../../docs/operations.md).
 
 ## Run locally
 

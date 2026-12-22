@@ -15,7 +15,7 @@ export function MessageList({ messages, loading, bottomRef }: Props) {
           {message.role === "assistant" && <div className="assistant-icon">✦</div>}
           <div className="message-body">
             <div className="message-label">
-              {message.role === "assistant" ? "CAREERPILOT" : "YOU"}
+              {message.role === "assistant" ? "CareerPilot" : "YOU"}
               {message.role === "assistant" && index === 0 && (
                 <span className="document-hint">Ask questions related to your document</span>
               )}

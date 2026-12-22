@@ -1,8 +1,8 @@
-# CareerPoint
+# CareerPilot
 
-**A learning tutor that can show its work in the source material.** Ask about an engineering concept, bring your own reading, or turn several documents into a cited study guide. The application is branded **CareerPilot** in the chat UI and retains that name in existing packages, records and volumes.
+**A learning tutor that can show its work in the source material.** Ask about an engineering concept, bring your own reading, or turn several documents into a cited study guide.
 
-**[Open the interactive playbook ↗](https://saikirandusa.github.io/CareerPoint/playbook.html)** · Explore the retrieval workflow, switch between five UML diagrams and try the verification checklist in your browser. No installation required.
+**[Open the interactive playbook ↗](https://saikirandusa.github.io/CareerPilot/playbook.html)** · Explore the retrieval workflow, switch between five UML diagrams and try the verification checklist in your browser. No installation required.
 
 [Get started](docs/getting-started.md) · [Architecture](docs/architecture.md) · [UML atlas](docs/uml.md) · [Engineering handbook](docs/README.md)
 
@@ -17,8 +17,8 @@
 Install Git and Docker with Compose v2. From a PowerShell terminal, clone the repository and create your local configuration once.
 
 ```powershell
-git clone https://github.com/SaiKiranDusa/CareerPoint.git
-Set-Location CareerPoint
+git clone https://github.com/SaiKiranDusa/CareerPilot.git
+Set-Location CareerPilot
 if (!(Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
@@ -43,7 +43,7 @@ Uploads support PDF, DOC, DOCX and TXT. Each chat holds up to five documents. Ea
 
 ## Architecture at a glance
 
-![CareerPoint components and service boundaries](docs/diagrams/components.svg)
+![CareerPilot components and service boundaries](docs/diagrams/components.svg)
 
 | Layer | Implementation | Responsibility |
 | --- | --- | --- |
@@ -89,7 +89,7 @@ npm --prefix apps/web ci
 npm --prefix apps/web run build
 ```
 
-For the live acceptance checklist, error handling, migrations and backups see [Operations](docs/operations.md). GitHub Pages hosts the [playbook](https://saikirandusa.github.io/CareerPoint/playbook.html). The tutor itself runs locally. For offline reading, open `docs/playbook.html` from your checkout and keep the neighboring `diagrams` folder in place.
+For the live acceptance checklist, error handling, migrations and backups see [Operations](docs/operations.md). GitHub Pages hosts the [playbook](https://saikirandusa.github.io/CareerPilot/playbook.html). The tutor itself runs locally. For offline reading, open `docs/playbook.html` from your checkout and keep the neighboring `diagrams` folder in place.
 
 ## Deployment boundary
 

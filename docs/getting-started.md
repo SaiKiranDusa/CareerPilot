@@ -18,8 +18,8 @@ Use Docker Compose for the full application, including Word conversion and Qwen.
 ## Full stack
 
 ```powershell
-git clone https://github.com/SaiKiranDusa/CareerPoint.git
-Set-Location CareerPoint
+git clone https://github.com/SaiKiranDusa/CareerPilot.git
+Set-Location CareerPilot
 docker version
 docker compose version
 if (!(Test-Path .env)) { Copy-Item .env.example .env }

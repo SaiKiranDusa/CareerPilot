@@ -2,7 +2,7 @@
 
 [Handbook](README.md) / 02     ·     [Next — frontend](frontend.md)
 
-CareerPoint separates **conversation memory**, **searchable evidence** and **generation**. A thread ID ties them together. The UI shows the CareerPilot name. The deployed assistant is Learning Tutor.
+CareerPilot separates **conversation memory**, **searchable evidence** and **generation**. A thread ID ties them together. Learning Tutor is the active assistant.
 
 ![Service architecture](diagrams/components.svg)
 

@@ -1,6 +1,6 @@
 # CareerPilot product proposal and long-term roadmap
 
-> **Design archive.** This proposal predates the running CareerPoint tutor. It includes planned services, model alternatives and a broader job-search workflow. For the implemented stack, use the [current architecture](docs/architecture.md), [onboarding guide](docs/getting-started.md) and [UML atlas](docs/uml.md).
+> **Design archive.** This proposal predates the running CareerPilot tutor. It includes planned services, model alternatives and a broader job-search workflow. For the implemented stack, use the [current architecture](docs/architecture.md), [onboarding guide](docs/getting-started.md) and [UML atlas](docs/uml.md).
 
 ## 1. Product goal
 
